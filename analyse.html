@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse Météo - Graphiques</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Styles spécifiques à la page d'analyse */
+        .analyse-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #7ecdf5;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+        .chart-card {
+            background: linear-gradient(135deg, #0f2a4a, #16345e);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid #1a3a6b;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+        .chart-title {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #7ecdf5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .chart-title span {
+            background: #7ecdf5;
+            color: #0b1d3a;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        canvas {
+            max-height: 400px;
+            max-width: 100%;
+            background: rgba(11, 29, 58, 0.5);
+            border-radius: 10px;
+            padding: 10px;
+        }
+        .stats-rapides {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .stat-card {
+            background: #0f2a4a;
+            border: 1px solid #7ecdf5;
+            border-radius: 12px;
+            padding: 15px 25px;
+            text-align: center;
+            min-width: 150px;
+        }
+        .stat-card .nombre {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #7ecdf5;
+            line-height: 1.2;
+        }
+        .stat-card .label {
+            color: #aaa;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-retour {
+            display: inline-block;
+            background: transparent;
+            color: #7ecdf5;
+            border: 2px solid #7ecdf5;
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .btn-retour:hover {
+            background: #7ecdf5;
+            color: #0b1d3a;
+        }
+        .loading {
+            text-align: center;
+            color: #7ecdf5;
+            padding: 60px;
+            font-size: 1.3rem;
+        }
+        .tableau-container {
+            overflow-x: auto;
+            background: #0f2a4a;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #1a3a6b;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: white;
+        }
+        th {
+            background: #1a3a6b;
+            padding: 12px;
+            text-align: left;
+            color: #7ecdf5;
+            font-weight: normal;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #1a3a6b;
+        }
+        tr:hover {
+            background: #16345e;
+        }
+        .badge {
+            background: #7ecdf5;
+            color: #0b1d3a;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="analyse-container">
+        <!-- Bouton retour -->
+        <a href="http://localhost:8000" class="btn-retour">← Retour à l'accueil</a>
+        
+        <h1>📊 Analyse des données météo</h1>
+        
+        <!-- Stats rapides (cachées au début) -->
+        <div id="statsContainer" class="stats-rapides" style="display: none;">
+            <div class="stat-card">
+                <div class="nombre" id="statVilles">0</div>
+                <div class="label">Villes différentes</div>
+            </div>
+            <div class="stat-card">
+                <div class="nombre" id="statConsultations">0</div>
+                <div class="label">Consultations</div>
+            </div>
+            <div class="stat-card">
+                <div class="nombre" id="statPays">0</div>
+                <div class="label">Pays</div>
+            </div>
+        </div>
+        
+        <!-- Zone de chargement -->
+        <div id="loading" class="loading">
+            ⏳ Chargement des données depuis la base...
+        </div>
+        
+        <!-- Contenu principal (caché au début) -->
+        <div id="contenuAnalyse" style="display: none;">
+            
+            <!-- Graphique 1 : Températures -->
+            <div class="chart-card">
+                <div class="chart-title">
+                    🌡️ Comparaison des températures actuelles
+                    <span>Barres</span>
+                </div>
+                <canvas id="chartTemperatures"></canvas>
+                <p style="color: #aaa; text-align: center; margin-top: 10px; font-size: 0.85rem;">
+                    Dernières données de chaque ville consultée
+                </p>
+            </div>
+            
+            <!-- Graphique 2 : Radar (profil complet) -->
+            <div class="chart-card">
+                <div class="chart-title">
+                    🎯 Profil détaillé - <span id="nomVilleRadar">Chargement...</span>
+                    <span>Radar</span>
+                </div>
+                <canvas id="chartRadar"></canvas>
+            </div>
+            
+            <!-- Graphique 3 : Donut (conditions météo) -->
+            <div class="chart-card">
+                <div class="chart-title">
+                    ☁️ Répartition des conditions météo
+                    <span>Donut</span>
+                </div>
+                <canvas id="chartDonut"></canvas>
+            </div>
+            
+            <!-- Tableau récapitulatif -->
+            <div class="chart-card">
+                <div class="chart-title">
+                    📋 Historique complet des consultations
+                    <span>Tableau</span>
+                </div>
+                <div class="tableau-container">
+                    <table id="tableauMeteo">
+                        <thead>
+                            <tr>
+                                <th>Ville</th>
+                                <th>Pays</th>
+                                <th>Temp.</th>
+                                <th>Ressenti</th>
+                                <th>Humidité</th>
+                                <th>Vent</th>
+                                <th>Description</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableauCorps">
+                            <!-- Rempli par JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Script spécifique à l'analyse -->
+    <script src="analyse.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meteo Mondiale</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ecran d'accueil qui s'affiche en premier -->
+  <div id="ecran-accueil">
+    <div id="accueil-contenu">
+
+      <div id="meteo-locale">
+        <p id="accueil-icone-meteo" class="accueil-gros-icone">🌍</p>
+        <p id="accueil-chargement">Detection de votre position...</p>
+        <h2 id="accueil-phrase"></h2>
+        <p id="accueil-ville-temp"></p>
+      </div>
+
+      <p id="accueil-date"></p>
+
+      <p id="accueil-invite">
+        Curieux de savoir quel temps il fait a Paris, Tokyo ou New York ?
+        Cliquez sur le bouton pour explorer la meteo partout dans le monde.
+      </p>
+
+      <div id="accueil-etapes">
+        <div class="etape">
+          <span class="etape-numero">1</span>
+          <span>Choisir un pays</span>
+        </div>
+        <div class="etape-fleche">→</div>
+        <div class="etape">
+          <span class="etape-numero">2</span>
+          <span>Choisir une ville</span>
+        </div>
+        <div class="etape-fleche">→</div>
+        <div class="etape">
+          <span class="etape-numero">3</span>
+          <span>Voir la meteo</span>
+        </div>
+      </div>
+
+      <button id="btn-commencer" onclick="commencer()">Explorer le monde</button>
+    </div>
+  </div>
+
+  <!-- page principale cachee au debut -->
+  <div id="page-principale" style="display:none">
+
+    <div id="entete">
+      <span id="btn-retour" onclick="retourAccueil()">← Retour</span>
+      <h1>Meteo Mondiale 🌍</h1>
+      <p id="la-date"></p>
+    </div>
+
+    <div id="contenu">
+
+      <div id="zone-recherche">
+        <h2>Ou voulez-vous connaitre la meteo ?</h2>
+
+        <label>Pays</label>
+        <select id="liste-pays">
+          <option value="">Selectionner un pays...</option>
+        </select>
+
+        <label>Ville</label>
+        <select id="liste-villes" disabled>
+          <option value="">Selectionner une ville...</option>
+        </select>
+
+        <button id="btn-recherche" onclick="chercherMeteo()">Voir la meteo</button>
+
+        <p id="message-erreur"></p>
+      </div>
+
+      <p id="chargement" style="display:none">Chargement...</p>
+
+      <div id="zone-resultats" style="display:none">
+
+        <div id="info-pays">
+          <span id="drapeau-pays"></span>
+          <div>
+            <b id="nom-pays"></b>
+            <p id="details-pays"></p>
+          </div>
+        </div>
+
+        <div id="zone-meteo">
+          <div id="meteo-principale">
+            <p id="icone-meteo">-</p>
+            <p id="temperature">--</p>
+            <p id="description-meteo">--</p>
+            <p id="nom-ville">--</p>
+          </div>
+          <div id="meteo-details">
+            <h3>Details</h3>
+            <p>Humidite : <b id="humidite">--</b> %</p>
+            <p>Vent : <b id="vent">--</b> km/h</p>
+            <p>Ressenti : <b id="ressenti">--</b> C</p>
+            <p>Visibilite : <b id="visibilite">--</b> km</p>
+            <p>Nuages : <b id="nuages">--</b> %</p>
+            <p>Pression : <b id="pression">--</b> hPa</p>
+          </div>
+        </div>
+
+        <p id="alerte-meteo" style="display:none"></p>
+
+        <div id="zone-previsions">
+          <h3>Hier et les 5 prochains jours</h3>
+          <div id="liste-jours"></div>
+        </div>
+
+        <div id="detail-jour" style="display:none">
+          <h3 id="titre-detail">Detail</h3>
+          <div id="liste-heures"></div>
+        </div>
+
+      </div> <!-- fermeture de zone-resultats -->
+
+      <!-- ===== BOUTON POUR ANALYSE AJOUTE ICI ===== -->
+      <div style="text-align: center; margin: 40px 0 20px 0;">
+        <a href="http://localhost:8000/analyse.html" 
+           style="display: inline-block; background: #7ecdf5; color: #0b1d3a; 
+                  padding: 15px 40px; border-radius: 30px; text-decoration: none; 
+                  font-weight: bold; font-size: 1.2rem; border: none; cursor: pointer;
+                  box-shadow: 0 5px 15px rgba(126, 205, 245, 0.3);
+                  transition: all 0.3s;">
+          📊 VOIR LES ANALYSES
+        </a>
+        <p style="color: #aaa; font-size: 0.85rem; margin-top: 10px;">
+          Graphiques et statistiques des données collectées
+        </p>
+      </div>
+      <!-- ===== FIN DU BOUTON ===== -->
+
+    </div> <!-- fermeture de contenu -->
+  </div> <!-- fermeture de page-principale -->
+
+  <script src="script.js"></script>
+</body>
+</html>

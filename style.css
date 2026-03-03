@@ -1,0 +1,462 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #2d1b3a;
+  color: #f0e6ff;
+  min-height: 100vh;
+}
+
+/* ===================== ECRAN D'ACCUEIL ===================== */
+
+#ecran-accueil {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #2d1b3a 0%, #5a2d7a 50%, #3d1f52 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#accueil-contenu {
+  text-align: center;
+  max-width: 600px;
+}
+
+#meteo-locale {
+  background-color: rgba(218, 112, 214, 0.06);
+  border-radius: 16px;
+  padding: 25px 20px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(218, 112, 214, 0.2);
+}
+
+.accueil-gros-icone {
+  font-size: 4rem;
+  margin: 0 0 5px 0;
+}
+
+#accueil-chargement {
+  color: #aaaaaa;
+  font-size: 0.9rem;
+  margin: 0 0 8px 0;
+}
+
+#accueil-phrase {
+  font-size: 1.4rem;
+  color: #ffffff;
+  font-weight: bold;
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+
+#accueil-ville-temp {
+  color: #da70d6;
+  font-size: 1rem;
+  margin: 0;
+}
+
+#accueil-date {
+  color: #aaaaaa;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+#accueil-invite {
+  color: #cccccc;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  background-color: rgba(218, 112, 214, 0.04);
+  padding: 14px 18px;
+  border-radius: 10px;
+  border-left: 3px solid #da70d6;
+}
+
+/* les 3 etapes sur l'ecran d'accueil */
+#accueil-etapes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 35px;
+  flex-wrap: wrap;
+}
+
+.etape {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(218, 112, 214, 0.08);
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: #dddddd;
+}
+
+.etape-numero {
+  background-color: #da70d6;
+  color: #2d1b3a;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.etape-fleche {
+  color: #da70d6;
+  font-size: 1.2rem;
+}
+
+#btn-commencer {
+  padding: 14px 50px;
+  background-color: #da70d6;
+  color: #2d1b3a;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#btn-commencer:hover {
+  background-color: #e28ede;
+}
+
+/* ===================== PAGE PRINCIPALE ===================== */
+
+#entete {
+  background: linear-gradient(135deg, #2d1b3a, #5a2d7a);
+  text-align: center;
+  padding: 20px;
+  border-bottom: 2px solid #5a2d7a;
+  position: relative;
+}
+
+#btn-retour {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(218, 112, 214, 0.15);
+  color: #da70d6;
+  border: 1px solid #da70d6;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+#btn-retour:hover {
+  background-color: #da70d6;
+  color: #2d1b3a;
+}
+
+#entete h1 {
+  font-size: 1.6rem;
+  color: #da70d6;
+  margin-bottom: 5px;
+}
+
+#entete p {
+  color: #aaaaaa;
+  font-size: 0.85rem;
+}
+
+#contenu {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* zone de recherche */
+#zone-recherche {
+  background: linear-gradient(135deg, #3d1f52, #4d2766);
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  border: 1px solid #5a2d7a;
+}
+
+#zone-recherche h2 {
+  margin-top: 0;
+  margin-bottom: 5px;
+  color: #da70d6;
+  font-size: 1.2rem;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  color: #cccccc;
+  font-size: 0.9rem;
+}
+
+select {
+  width: 100%;
+  padding: 11px;
+  background-color: white;
+  color: black;
+  border: 2px solid #da70d6;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+select:focus {
+  outline: none;
+  border-color: #e28ede;
+}
+
+select:disabled {
+  background-color: #dddddd;
+  color: #777777;
+  border-color: #555555;
+}
+
+#btn-recherche {
+  margin-top: 20px;
+  width: 100%;
+  padding: 13px;
+  background-color: #da70d6;
+  color: #2d1b3a;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#btn-recherche:hover {
+  background-color: #e28ede;
+}
+
+#message-erreur {
+  color: #ff6b6b;
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+#chargement {
+  text-align: center;
+  padding: 30px;
+  color: #aaaaaa;
+  font-size: 1.1rem;
+}
+
+/* info pays */
+#info-pays {
+  background: linear-gradient(135deg, #3d1f52, #4d2766);
+  padding: 15px 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  border: 1px solid #5a2d7a;
+}
+
+#drapeau-pays {
+  font-size: 2.5rem;
+}
+
+#nom-pays {
+  font-size: 1.1rem;
+  color: #da70d6;
+}
+
+#details-pays {
+  color: #aaaaaa;
+  margin: 3px 0 0 0;
+  font-size: 0.82rem;
+}
+
+/* zone meteo principale */
+#zone-meteo {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+#meteo-principale {
+  background: linear-gradient(160deg, #3d1f52, #5a2d7a);
+  padding: 30px 25px;
+  border-radius: 12px;
+  text-align: center;
+  flex: 1;
+  border: 1px solid #5a2d7a;
+}
+
+#icone-meteo {
+  font-size: 3.5rem;
+  margin-bottom: 5px;
+}
+
+#temperature {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #da70d6;
+  margin: 5px 0;
+}
+
+#description-meteo {
+  color: #cccccc;
+  margin: 5px 0;
+  font-size: 1rem;
+  text-transform: capitalize;
+}
+
+#nom-ville {
+  color: #aaaaaa;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+#meteo-details {
+  background: linear-gradient(160deg, #3d1f52, #5a2d7a);
+  padding: 25px;
+  border-radius: 12px;
+  flex: 1;
+  border: 1px solid #5a2d7a;
+}
+
+#meteo-details h3 {
+  margin-top: 0;
+  color: #da70d6;
+  border-bottom: 1px solid #5a2d7a;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+#meteo-details p {
+  margin: 9px 0;
+  color: #cccccc;
+  font-size: 0.95rem;
+}
+
+#meteo-details b {
+  color: #da70d6;
+}
+
+/* alerte */
+#alerte-meteo {
+  background-color: #3d2b00;
+  border: 1px solid #ff9800;
+  color: #ff9800;
+  padding: 12px 18px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+/* previsions */
+#zone-previsions {
+  background: linear-gradient(135deg, #3d1f52, #4d2766);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #5a2d7a;
+}
+
+#zone-previsions h3 {
+  margin-top: 0;
+  color: #da70d6;
+  margin-bottom: 15px;
+}
+
+#liste-jours {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.carte-jour {
+  background: linear-gradient(160deg, #2d1b3a, #3d1f52);
+  border: 1px solid #5a2d7a;
+  border-radius: 10px;
+  padding: 14px 10px;
+  text-align: center;
+  flex: 1;
+  min-width: 80px;
+  cursor: pointer;
+  color: #dddddd;
+  font-size: 0.88rem;
+}
+
+.carte-jour:hover {
+  border-color: #da70d6;
+  background: linear-gradient(160deg, #3d1f52, #5a2d7a);
+}
+
+.carte-jour b {
+  color: #da70d6;
+}
+
+.carte-hier {
+  border-color: #ff9800;
+  background: linear-gradient(160deg, #2d1f00, #3d2b00);
+}
+
+.carte-hier:hover {
+  background: linear-gradient(160deg, #3d2b00, #4d3500);
+}
+
+/* detail heure par heure */
+#detail-jour {
+  background: linear-gradient(135deg, #3d1f52, #4d2766);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #5a2d7a;
+}
+
+#detail-jour h3 {
+  margin-top: 0;
+  color: #da70d6;
+  margin-bottom: 12px;
+}
+
+#liste-heures {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.case-heure {
+  background-color: #2d1b3a;
+  border: 1px solid #5a2d7a;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  flex: 1;
+  min-width: 70px;
+  font-size: 0.85rem;
+  color: #cccccc;
+}
+
+.case-heure b {
+  color: #da70d6;
+  display: block;
+  margin-top: 3px;
+}
+
+/* pour les petits ecrans */
+@media (max-width: 600px) {
+  #zone-meteo { flex-direction: column; }
+  #accueil-contenu h1 { font-size: 1.8rem; }
+  #accueil-icone { font-size: 3.5rem; }
+  .etape-fleche { display: none; }
+  #entete h1 { font-size: 1.3rem; }
+  #btn-retour { font-size: 0.8rem; }
+}
